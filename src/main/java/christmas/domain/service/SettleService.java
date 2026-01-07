@@ -88,9 +88,10 @@ public class SettleService {
     }
 
     private int getMainOrderCount(List<Order> orders) {
-        return (int) orders.stream()
+        return orders.stream()
                 .filter(Order::isMainMenu)
-                .count();
+                .mapToInt(Order::getQuantity)
+                .sum();
     }
 
     private int getDesertQuantityCount(List<Order> orders) {
