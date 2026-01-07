@@ -1,6 +1,7 @@
 package christmas.domain.model;
 
 import christmas.domain.model.menu.Menu;
+import christmas.domain.model.menu.MenuCategory;
 
 public class Order {
 
@@ -22,5 +23,17 @@ public class Order {
 
     public int getQuantity() {
         return quantity;
+    }
+
+    public int getOrderPrice() {
+        return menu.getPrice() * quantity;
+    }
+
+    public boolean isDesertMenu() {
+        return menu.getMenuCategory().equals(MenuCategory.DESERT);
+    }
+
+    public boolean isMainMenu() {
+        return menu.getMenuCategory().equals(MenuCategory.MAIN);
     }
 }

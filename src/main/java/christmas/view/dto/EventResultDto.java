@@ -13,6 +13,7 @@ public record EventResultDto(
 
         int christmasDiscount,          // 크리스마스 할인
         int weekdaysDiscount,           // 평일 할인
+        int weekendDiscount,            // 주말 할인
         int specialDiscount,            // 특별 할인
         int presentationDiscount,       // 증정 할인
 

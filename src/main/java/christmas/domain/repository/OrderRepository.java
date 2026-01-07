@@ -1,11 +1,8 @@
 package christmas.domain.repository;
 
 import christmas.domain.model.Order;
-import christmas.domain.model.menu.Menu;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 public class OrderRepository {
 
@@ -17,5 +14,9 @@ public class OrderRepository {
 
     public Optional<Order> findByName(String menuName) {
         return Optional.ofNullable(orders.get(menuName));
+    }
+
+    public List<Order> findAll() {
+        return new ArrayList<>(orders.values());
     }
 }
