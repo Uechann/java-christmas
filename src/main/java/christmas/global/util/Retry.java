@@ -1,0 +1,16 @@
+package christmas.global.util;
+
+import java.util.NoSuchElementException;
+import java.util.function.Supplier;
+
+public final class Retry {
+    public static <T> T retry(Supplier<T> action) {
+        while (true) {
+            try {
+                return action.get();
+            } catch (IllegalArgumentException | NoSuchElementException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+}
