@@ -33,7 +33,6 @@ public class ChristmasController {
 
     public void run() {
         initialService.initialMenus();
-
         // 날짜 입력
         int dayOfMonth = retry(() -> {
             String dayOfMonthInput = inputView.inputDayOfMonth();

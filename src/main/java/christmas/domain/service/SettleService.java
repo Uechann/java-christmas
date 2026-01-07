@@ -70,32 +70,34 @@ public class SettleService {
             discounts.put("christmas", CHRISTMAS_DISCOUNT_DEFAULT_PRICE + (100 * (dayOfMonth - 1)));
         }
 
-        // 12월 이벤트 (2024.12.dayOfMonth)
-        LocalDate date = LocalDate.of(2024, 12, dayOfMonth);
-        DayOfWeek dayOfWeek = date.getDayOfWeek();
-
+        DayOfWeek dayOfWeek = LocalDate.of(2024, 12, dayOfMonth).getDayOfWeek();
         // 평일(일-목)
         if (WEEKDAYS_VALUES.contains(dayOfWeek.getValue())) {
-            int desertQuantityCount = orders.stream()
-                    .filter(Order::isDesertMenu)
-                    .mapToInt(Order::getQuantity)
-                    .sum();
-
-            discounts.put("weekdays", WEEKDAYS_DISCOUNT_PRICE * desertQuantityCount);
+            discounts.put("weekdays", WEEKDAYS_DISCOUNT_PRICE * getDesertQuantityCount(orders));
         }
 
         // 주말(금,토)
         if (WEEKEND_VALUES.contains(dayOfWeek.getValue())) {
-            int mainOrderCount = (int) orders.stream()
-                    .filter(Order::isMainMenu)
-                    .count();
-            discounts.put("weekend", WEEKEND_DISCOUNT_PRICE * mainOrderCount);
+            discounts.put("weekend", WEEKEND_DISCOUNT_PRICE * getMainOrderCount(orders));
         }
 
         // 특별 할인
         if (SPECIAL_DISCOUNT_DAYS.contains(dayOfMonth)) {
             discounts.put("special", SPECIAL_DISCOUNT_PRICE);
         }
+    }
+
+    private int getMainOrderCount(List<Order> orders) {
+        return (int) orders.stream()
+                .filter(Order::isMainMenu)
+                .count();
+    }
+
+    private int getDesertQuantityCount(List<Order> orders) {
+        return orders.stream()
+                .filter(Order::isDesertMenu)
+                .mapToInt(Order::getQuantity)
+                .sum();
     }
 
     // TODO: 이벤트 뱃지 객체화
