@@ -12,7 +12,9 @@ public final class DIConfig {
 
     public ChristmasController christmasController() {
         return new ChristmasController(
-                initialService()
+                initialService(),
+                inputView(),
+                outputView()
         );
     }
 
