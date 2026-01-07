@@ -5,6 +5,7 @@ import christmas.domain.repository.MenuRepository;
 import christmas.domain.repository.OrderRepository;
 import christmas.domain.service.InitialService;
 import christmas.domain.service.OrderService;
+import christmas.domain.service.SettleService;
 import christmas.view.InputView;
 import christmas.view.OutputView;
 
@@ -17,6 +18,7 @@ public final class DIConfig {
         return new ChristmasController(
                 initialService(),
                 orderService(),
+                settleService(),
                 inputView(),
                 outputView()
         );
@@ -31,6 +33,12 @@ public final class DIConfig {
     public OrderService orderService() {
         return new OrderService(
                 menuRepository(),
+                orderRepository()
+        );
+    }
+
+    public SettleService settleService() {
+        return new SettleService(
                 orderRepository()
         );
     }

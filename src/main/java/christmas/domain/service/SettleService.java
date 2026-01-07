@@ -12,11 +12,11 @@ import java.util.Map;
 
 import static christmas.global.constant.constant.*;
 
-public class settleService {
+public class SettleService {
 
     private final OrderRepository orderRepository;
 
-    public settleService(OrderRepository orderRepository) {
+    public SettleService(OrderRepository orderRepository) {
         this.orderRepository = orderRepository;
     }
 
@@ -46,6 +46,7 @@ public class settleService {
         String evenBadge = getEvenBadge(discountSum);
 
         return EventResultDto.of(
+                dayOfMonth,
                 orders,
                 previousTotalPrice,
                 isOverPresentationPrice(previousTotalPrice),
