@@ -1,7 +1,6 @@
 package christmas.view.dto;
 
 import christmas.domain.model.Order;
-import com.sun.source.tree.UsesTree;
 
 import java.util.List;
 
@@ -61,9 +60,19 @@ public record EventResultDto(
         previousPrice(stringBuilder);
         presentationMenu(stringBuilder);
         discount(stringBuilder);
+        totalDiscount(stringBuilder);
         finalPrice(stringBuilder);
         eventBadge(stringBuilder);
         return stringBuilder.toString();
+    }
+
+    private void totalDiscount(StringBuilder stringBuilder) {
+        stringBuilder.append("\n").append("<총혜택 금액>").append("\n");
+
+        if (totalDiscount != 0) {
+            stringBuilder.append("-");
+        }
+        stringBuilder.append(String.format("%,d", totalDiscount)).append("원").append("\n");
     }
 
     private void eventBadge(StringBuilder stringBuilder) {
@@ -85,12 +94,46 @@ public record EventResultDto(
             return;
         }
 
-        stringBuilder.append("크리스마스 디데이 할인: ").append("-").append(String.format("%,d", christmasDiscount)).append("원").append("\n");
-        stringBuilder.append("평일 할인: ").append("-").append(String.format("%,d", weekdaysDiscount)).append("원").append("\n");
-        stringBuilder.append("주말 할인: ").append("-").append(String.format("%,d", weekendDiscount)).append("원").append("\n");
+        christmasDiscount(stringBuilder);
+        weekDaysDiscount(stringBuilder);
+        weekendDiscount(stringBuilder);
+        specialDiscount(stringBuilder);
+        presentationDiscount(stringBuilder);
+    }
+
+    private void specialDiscount(StringBuilder stringBuilder) {
+        if (specialDiscount == 0) {
+            return;
+        }
+        stringBuilder.append("특별 할인: ").append("-").append(String.format("%,d", specialDiscount)).append("원").append("\n");
+    }
+
+    private void presentationDiscount(StringBuilder stringBuilder) {
+        if (!presentationExist) {
+            return;
+        }
         stringBuilder.append("증정 이벤트: ").append("-").append(String.format("%,d", presentationDiscount)).append("원").append("\n");
-        stringBuilder.append("\n").append("<총혜택 금액>").append("\n");
-        stringBuilder.append("-").append(String.format("%,d", totalDiscount)).append("원").append("\n");
+    }
+
+    private void weekendDiscount(StringBuilder stringBuilder) {
+        if (weekendDiscount == 0) {
+            return;
+        }
+        stringBuilder.append("주말 할인: ").append("-").append(String.format("%,d", weekendDiscount)).append("원").append("\n");
+    }
+
+    private void weekDaysDiscount(StringBuilder stringBuilder) {
+        if (weekdaysDiscount == 0) {
+            return;
+        }
+        stringBuilder.append("평일 할인: ").append("-").append(String.format("%,d", weekdaysDiscount)).append("원").append("\n");
+    }
+
+    private void christmasDiscount(StringBuilder stringBuilder) {
+        if (christmasDiscount == 0) {
+            return;
+        }
+        stringBuilder.append("크리스마스 디데이 할인: ").append("-").append(String.format("%,d", christmasDiscount)).append("원").append("\n");
     }
 
     private void presentationMenu(StringBuilder stringBuilder) {

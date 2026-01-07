@@ -56,9 +56,9 @@ public class SettleService {
                 discounts.get("special"),
                 discounts.get("presentation"),
                 discountSum,
-                previousTotalPrice - discountSum,
+                previousTotalPrice - discountSum + PRESENT_DISCOUNT_PRICE,
                 evenBadge
-                );
+        );
     }
 
     private boolean isOverPresentationPrice(int previousTotalPrice) {
@@ -76,10 +76,12 @@ public class SettleService {
 
         // 평일(일-목)
         if (WEEKDAYS_VALUES.contains(dayOfWeek.getValue())) {
-            int desertOrderCount = (int) orders.stream()
+            int desertQuantityCount = orders.stream()
                     .filter(Order::isDesertMenu)
-                    .count();
-            discounts.put("weekdays", WEEKDAYS_DISCOUNT_PRICE * desertOrderCount);
+                    .mapToInt(Order::getQuantity)
+                    .sum();
+
+            discounts.put("weekdays", WEEKDAYS_DISCOUNT_PRICE * desertQuantityCount);
         }
 
         // 주말(금,토)
