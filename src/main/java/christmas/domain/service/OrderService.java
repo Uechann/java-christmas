@@ -17,7 +17,7 @@ public class OrderService {
         this.orderRepository = orderRepository;
     }
 
-    public void simulateOrder(int dayOfMonth, String orderMenuAndQuantity) {
+    public void simulateOrder(String orderMenuAndQuantity) {
         // 메뉴 파싱
         String[] menuQuantities = orderMenuAndQuantity.split(",");
         for (String menuQuantity : menuQuantities) {

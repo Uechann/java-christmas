@@ -2,17 +2,21 @@ package christmas.global.config;
 
 import christmas.controller.ChristmasController;
 import christmas.domain.repository.MenuRepository;
+import christmas.domain.repository.OrderRepository;
 import christmas.domain.service.InitialService;
+import christmas.domain.service.OrderService;
 import christmas.view.InputView;
 import christmas.view.OutputView;
 
 public final class DIConfig {
 
     private final MenuRepository menuRepository = new MenuRepository();
+    private final OrderRepository orderRepository = new OrderRepository();
 
     public ChristmasController christmasController() {
         return new ChristmasController(
                 initialService(),
+                orderService(),
                 inputView(),
                 outputView()
         );
@@ -21,6 +25,13 @@ public final class DIConfig {
     public InitialService initialService() {
         return new InitialService(
                 menuRepository()
+        );
+    }
+
+    public OrderService orderService() {
+        return new OrderService(
+                menuRepository(),
+                orderRepository()
         );
     }
 
@@ -34,5 +45,9 @@ public final class DIConfig {
 
     public MenuRepository menuRepository() {
         return menuRepository;
+    }
+
+    public OrderRepository orderRepository() {
+        return orderRepository;
     }
 }
