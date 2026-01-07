@@ -19,4 +19,8 @@ public class constant {
     // 샴페인 가격
     public static final int PRESENT_DISCOUNT_PRICE = 25_000;
 
+    public static final int EVENT_BADGE_STAR = 5_000;
+    public static final int EVENT_BADGE_TREE = 10_000;
+    public static final int EVENT_BADGE_SANTA = 20_000;
+
 }

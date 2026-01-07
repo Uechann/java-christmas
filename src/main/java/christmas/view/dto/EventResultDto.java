@@ -30,6 +30,7 @@ public record EventResultDto(
 
             int christmasDiscount,
             int weekdaysDiscount,
+            int weekendDiscount,
             int specialDiscount,
             int presentationDiscount,
 
@@ -45,6 +46,7 @@ public record EventResultDto(
                 presentationExist,
                 christmasDiscount,
                 weekdaysDiscount,
+                weekendDiscount,
                 specialDiscount,
                 presentationDiscount,
                 totalDiscount,
